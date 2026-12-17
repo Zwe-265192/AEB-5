@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AEB-5 တပ်ပိုင်အင်အား</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&family=Padauk:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="app-container">
+        <!-- Header -->
+        <header>
+            <h1>📊 AEB-5 <span>တပ်ပိုင်အင်အား</span></h1>
+            <p>Personnel Strength & Service Tracker</p>
+        </header>
+
+        <!-- Stats Dashboard -->
+        <div class="stats-row">
+            <div class="stat-card">
+                <span class="stat-label">စုစုပေါင်း</span>
+                <span class="stat-value" id="totalCount">0</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-label">အရာရှိ</span>
+                <span class="stat-value" id="officerCount">0</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-label">အခြားအဆင့်</span>
+                <span class="stat-value" id="otherCount">0</span>
+            </div>
+        </div>
+
+        <!-- Controls -->
+        <div class="controls">
+            <input type="text" id="searchInput" placeholder="🔍 နာမည် / အမှတ် / အဆင့် ရှာပါ...">
+            <button id="addBtn" class="btn-primary">➕ အသစ်ထည့်</button>
+            <button id="exportBtn" class="btn-glass">⬇️ CSV Export</button>
+        </div>
+
+        <!-- Data Table -->
+        <div class="table-wrapper">
+            <table id="dataTable">
+                <thead>
+                    <tr>
+                        <th>စဉ်</th>
+                        <th>အမှတ်</th>
+                        <th>အဆင့်</th>
+                        <th>အမည်</th>
+                        <th>ပညာရပ်</th>
+                        <th>မွေးသက္ကရာဇ်</th>
+                        <th>အသက်</th>
+                        <th>တပ်ဝင်ရက်</th>
+                        <th>လုပ်သက်</th>
+                        <th>အဆင့်ရရက်</th>
+                        <th>အဆင့်သက်</th>
+                        <th>ပထမ</th>
+                        <th>ဒုတိယ</th>
+                        <th>တတိယ</th>
+                        <th>စတုတ္ထ</th>
+                        <th>ပဉ္စမ</th>
+                        <th>စုံ/မ</th>
+                        <th>အရပ်</th>
+                        <th>သွေး</th>
+                        <th>နိုင်ငံသားစိစစ်ရေးကတ်</th>
+                        <th>နေရပ်လိပ်စာ</th>
+                        <th>လုပ်ဆောင်ချက်</th>
+                    </tr>
+                </thead>
+                <tbody id="tableBody"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Modal for Add/Edit -->
+    <div class="modal" id="modal">
+        <div class="modal-content">
+            <h2 id="modalTitle">အသစ်ထည့်</h2>
+            <form id="dataForm">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>ပြန်တမ်းဝင်အမှတ်/ကိုယ်ပိုင်အမှတ်</label>
+                        <input type="text" id="f_id" required>
+                    </div>
+                    <div class="form-group">
+                        <label>အဆင့်</label>
+                        <input type="text" id="f_rank" required>
+                    </div>
+                    <div class="form-group">
+                        <label>အမည်</label>
+                        <input type="text" id="f_name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>ပညာရပ်</label>
+                        <input type="text" id="f_edu">
+                    </div>
+                    <div class="form-group">
+                        <label>မွေးသက္ကရာဇ်</label>
+                        <input type="date" id="f_dob" required>
+                    </div>
+                    <div class="form-group">
+                        <label>တပ်ဝင်ရက်စွဲ</label>
+                        <input type="date" id="f_join" required>
+                    </div>
+                    <div class="form-group">
+                        <label>အဆင့်ရရက်စွဲ</label>
+                        <input type="date" id="f_rankDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label>တပ်ရောက်ရက်စွဲ</label>
+                        <input type="date" id="f_arrive">
+                    </div>
+                    <div class="form-group">
+                        <label>စုံ/မ</label>
+                        <select id="f_gender">
+                            <option value="စုံ">စုံ</option>
+                            <option value="မ">မ</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>အရပ်</label>
+                        <input type="text" id="f_height">
+                    </div>
+                    <div class="form-group">
+                        <label>သွေး</label>
+                        <input type="text" id="f_blood">
+                    </div>
+                    <div class="form-group">
+                        <label>နိုင်ငံသားစိစစ်ရေးကတ်အမှတ်</label>
+                        <input type="text" id="f_nrc">
+                    </div>
+                    <div class="form-group full">
+                        <label>နေရပ်လိပ်စာ</label>
+                        <textarea id="f_address" rows="2"></textarea>
+                    </div>
+                </div>
+                <div class="modal-buttons">
+                    <button type="button" id="cancelBtn" class="btn-glass">ပယ်ဖျက်</button>
+                    <button type="submit" class="btn-primary">💾 သိမ်းမယ်</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>Created by <strong>ZMH Graphic Design Studio</strong></p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
