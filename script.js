@@ -185,15 +185,12 @@ function renderTable(data = personnel) {
 function updateStats() {
     const total = personnel.length;
     
-    // Officer ranks (အရာရှိ အဆင့်အားလုံး - ဗိုလ်/ဗ ပါဝင်)
-    const officerKeywords = [
-        "ဗိုလ်မှူးကြီး", "ဒုမှူးကြီး", "ဗိုလ်မှူး", 
-        "ဗိုလ်ကြီး", "မှူး", "ဗိုလ်", "ဗက", "ဗ"
-    ];
+    // Officer ranks (အရာရှိ ၄ မျိုး - ဒုမှူးကြီး၊ မှူး၊ ဗက၊ ဗ)
+    const officerRanks = ["ဒုမှူးကြီး", "မှူး", "ဗက", "ဗ"];
     
     const officers = personnel.filter(p => {
         const rank = (p.rank || "").trim();
-        return officerKeywords.some(k => rank === k || rank.includes(k));
+        return officerRanks.includes(rank);
     }).length;
 
     document.getElementById("totalCount").textContent = total;
