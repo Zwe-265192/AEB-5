@@ -181,11 +181,18 @@ function renderTable(data = personnel) {
     updateStats();
 }
 
+// ===== Statistics =====
 function updateStats() {
     const total = personnel.length;
-    const officers = personnel.filter(p => 
-        ["ဗိုလ်မှူးကြီး","ဒုမှူးကြီး","ဗိုလ်မှူး","ဗိုလ်ကြီး","ဗိုလ်","ဗိုလ်ကြီး/ဗိုလ်မှူး"].includes(p.rank)
-    ).length;
+    
+    // Officer ranks (အရာရှိ အဆင့်အားလုံး)
+    const officerKeywords = ["ဗိုလ်မှူးကြီး", "ဒုမှူးကြီး", "ဗိုလ်မှူး", "ဗိုလ်ကြီး", "မှူး", "ဗိုလ်", "ဗက"];
+    
+    const officers = personnel.filter(p => {
+        const rank = (p.rank || "").trim();
+        return officerKeywords.some(k => rank.includes(k));
+    }).length;
+
     document.getElementById("totalCount").textContent = total;
     document.getElementById("officerCount").textContent = officers;
     document.getElementById("otherCount").textContent = total - officers;
@@ -301,4 +308,4 @@ exportBtn.addEventListener("click", () => {
 });
 
 // ===== Initial Render =====
-renderTable();
+renderTable();;
